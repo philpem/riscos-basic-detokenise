@@ -21,6 +21,7 @@ test: bastotxt
 	python3 test.py
 	python3 test-output-buffer.py
 	python3 test-malformed-input.py
+	python3 test-library-join.py
 
 clean:
 	-rm -f *.c *.h VersionNum *.o bastotxt
