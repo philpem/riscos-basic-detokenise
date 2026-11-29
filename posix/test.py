@@ -31,6 +31,11 @@ class DetokeniseTests(unittest.TestCase):
         )
         self.assertEqual(detokenise(program), b'10GOTO100\n100PRINT"OK"\n')
 
+    def test_token_byte_after_rem_is_literal(self):
+        # The &80 after REM is data, not the AND token.
+        program = bytes.fromhex("0d 00 0a 07 f4 20 80 0d ff")
+        self.assertEqual(detokenise(program), b"10REM \x80\n")
+
 
 if __name__ == "__main__":
     unittest.main()
