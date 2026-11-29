@@ -19,6 +19,7 @@ all: bastotxt
 links: $(FILES)
 test: bastotxt
 	python3 test.py
+	python3 test-output-buffer.py
 
 clean:
 	-rm -f *.c *.h VersionNum *.o bastotxt
