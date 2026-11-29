@@ -20,6 +20,7 @@ links: $(FILES)
 test: bastotxt
 	python3 test.py
 	python3 test-output-buffer.py
+	python3 test-malformed-input.py
 
 clean:
 	-rm -f *.c *.h VersionNum *.o bastotxt
